@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheris | Premium Web Engineering & Creative Digital Experiences</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1E293B',           // Primary Text color
+                        royal: '#4F46E5',          // Primary Indigo
+                        skyAccent: '#8B5CF6',      // Accent Light Violet
+                        cyanHighlight: '#7C3AED',  // Secondary Purple
+                        bgMain: '#F8FAFC',         // Main Background
+                        bgSec: '#FFFFFF',          // Card/Secondary Backgrounds
+                        bgSecLight: '#EEF2FF',     // Section Background
+                        textPrimary: '#1E293B',    // Primary dark slate text
+                        textSecondary: '#64748B',  // Secondary cool gray text
+                        textMuted: '#94A3B8'       // Muted gray text
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(79, 70, 229, 0.08)',
+                        'premium-indigo': '0 10px 35px -5px rgba(79, 70, 229, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom scrollbar styling styled in premium light violet style */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+            border: 2px solid #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+
+        /* Glassmorphism card utility matching prompt spec with soft curves and depth */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.08);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.15);
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+        /* Nav-link Glow & Dynamic Indigo-Purple Gradient Underline effect */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background: linear-gradient(90deg, #4F46E5, #7C3AED);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 8px rgba(79, 70, 229, 0.4);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #4F46E5;
+        }
+
+        /* Ambient glow elements (static for a clean, non-distracting background) */
+        .glow-orb {
+            opacity: 0.4;
+        }
+
+        /* Scroll reveal system */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover scale up effect on buttons */
+        .btn-hover-scale {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-hover-scale:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.3);
+        }
+
+        /* High tech slider input aesthetics */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #4F46E5;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(79, 70, 229, 0.3);
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-bgMain text-textPrimary font-sans overflow-x-hidden antialiased selection:bg-skyAccent/30 selection:text-royal">
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6 px-6 lg:px-16 flex items-center justify-between border-b border-transparent">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center space-x-3 group">
+            <div class="h-10 w-10 bg-gradient-to-br from-royal to-skyAccent rounded-xl flex items-center justify-center shadow-lg shadow-royal/20 group-hover:rotate-6 transition-all duration-300">
+                <i class="fa-solid fa-compass-drafting text-white text-lg"></i>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-xl font-black tracking-wider bg-gradient-to-r from-navy to-royal bg-clip-text text-transparent font-sans">AETHERIS</span>
+                <span class="text-[9px] text-royal tracking-[0.25em] font-bold font-mono">WEB ARCHITECTS</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation Items -->
+        <div class="hidden md:flex items-center space-x-10">
+            <a href="#home" class="nav-link text-sm font-semibold tracking-wider text-textSecondary">Home</a>
+            <a href="#about" class="nav-link text-sm font-semibold tracking-wider text-textSecondary">About</a>
+            <a href="#services" class="nav-link text-sm font-semibold tracking-wider text-textSecondary">Services</a>
+            <a href="#estimator" class="nav-link text-sm font-semibold tracking-wider text-textSecondary">Estimator</a>
+            <a href="#portfolio" class="nav-link text-sm font-semibold tracking-wider text-textSecondary">Portfolio</a>
+            <a href="#contact" class="nav-link text-sm font-semibold tracking-wider text-textSecondary">Contact</a>
+        </div>
+
+        <!-- Desktop Action Call Trigger -->
+        <div class="hidden md:block">
+            <a href="#estimator" class="relative group px-6 py-2.5 rounded-xl text-sm font-bold overflow-hidden bg-bgSec border border-royal/20 hover:border-royal transition-all duration-300 flex items-center gap-2 btn-hover-scale shadow-premium">
+                <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-royal to-skyAccent opacity-5 transition-opacity duration-300"></span>
+                <span class="text-royal transition-colors duration-300">Calculate Project</span>
+                <i class="fa-solid fa-calculator text-xs text-royal"></i>
+            </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="menu-btn" class="md:hidden p-2 text-textSecondary hover:text-royal focus:outline-none z-50" aria-label="Toggle Navigation Menu">
+            <svg class="w-6 h-6 transition-transform duration-300" id="hamburger-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" id="hamburger-path"></path>
+            </svg>
+        </button>
+
+        <!-- Mobile Dropdown Drawer Menu -->
+        <div id="mobile-menu" class="fixed inset-0 w-full h-screen bg-bgSec/98 backdrop-blur-2xl flex flex-col justify-center items-center space-y-8 transform translate-x-full transition-transform duration-500 ease-in-out md:hidden z-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-royal/5 to-transparent pointer-events-none"></div>
+            <a href="#home" class="mobile-link text-2xl font-bold tracking-wider text-textSecondary hover:text-royal transition-colors">Home</a>
+            <a href="#about" class="mobile-link text-2xl font-bold tracking-wider text-textSecondary hover:text-royal transition-colors">About</a>
+            <a href="#services" class="mobile-link text-2xl font-bold tracking-wider text-textSecondary hover:text-royal transition-colors">Services</a>
+            <a href="#estimator" class="mobile-link text-2xl font-bold tracking-wider text-textSecondary hover:text-royal transition-colors">Estimator</a>
+            <a href="#portfolio" class="mobile-link text-2xl font-bold tracking-wider text-textSecondary hover:text-royal transition-colors">Portfolio</a>
+            <a href="#contact" class="mobile-link text-2xl font-bold tracking-wider text-textSecondary hover:text-royal transition-colors">Contact</a>
+            
+            <a href="#estimator" class="mobile-link mt-4 px-8 py-3.5 bg-gradient-to-r from-royal to-cyanHighlight rounded-xl text-white font-extrabold shadow-premium-indigo flex items-center gap-2">
+                <span>Try Estimator</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </nav>
+
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-6 overflow-hidden">
+
+        <!-- Dynamic Ambient glow blurs -->
+        <div class="absolute top-1/4 left-10 w-96 h-96 bg-royal/10 rounded-full filter blur-[120px] glow-orb pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-cyanHighlight/10 rounded-full filter blur-[120px] glow-orb pointer-events-none" style="animation-delay: -5s"></div>
+
+        <!-- Cyber Grid Background Overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(79,70,229,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(79,70,229,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto text-center z-10 relative">
+            <!-- Feature Flag Terminal Tag -->
+            <div class="inline-flex items-center px-5 py-2 rounded-full bg-royal/5 border border-royal/10 text-royal text-xs font-mono mb-8 hover:border-royal/30 transition-colors duration-300">
+                <span>ENGINEERING PRODUCTION-GRADE PERFORMANCE</span>
+            </div>
+
+            <!-- Core Creative Heading -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-textPrimary mb-6 leading-none">
+                We Engineer High-Performance<br>
+                <span class="bg-gradient-to-r from-royal via-skyAccent to-cyanHighlight bg-clip-text text-transparent">Digital Architecture & SaaS Solutions</span>
+            </h1>
+
+            <!-- Supporting copy -->
+            <p class="text-base sm:text-lg lg:text-xl text-textSecondary max-w-3xl mx-auto mb-10 leading-relaxed font-sans">
+                Aetheris transforms product interfaces into blistering fast web assets. Powered by enterprise architecture optimization, bespoke user experience frameworks, and custom front-end ecosystems.
+            </p>
+
+            <!-- CTA controls -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#estimator" class="w-full sm:w-auto px-8 py-4 rounded-xl font-extrabold bg-gradient-to-r from-royal to-cyanHighlight text-white shadow-premium-indigo transition-all duration-300 flex items-center justify-center gap-2 btn-hover-scale transform hover:-translate-y-0.5">
+                    <span>Configure Project Cost</span>
+                    <i class="fa-solid fa-sliders text-sm"></i>
+                </a>
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold bg-bgSec hover:bg-slate-50 text-textSecondary border border-slate-200 hover:border-royal/30 transition-all duration-300 flex items-center justify-center gap-2 shadow-premium">
+                    <span>Inspect Case Studies</span>
+                </a>
+            </div>
+
+            <!-- Tech stack proof indices -->
+            <div class="mt-20 pt-8 border-t border-slate-200/60 max-w-4xl mx-auto">
+                <p class="text-xs uppercase font-mono tracking-widest text-textMuted mb-6">Expertise across optimized tech arrays</p>
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-textSecondary text-sm">
+                    <span class="flex items-center gap-2 hover:text-royal transition-colors"><i class="fa-brands fa-react text-royal text-lg"></i> React / Next.js</span>
+                    <span class="flex items-center gap-2 hover:text-royal transition-colors"><i class="fa-brands fa-node-js text-royal text-lg"></i> Node & REST APIs</span>
+                    <span class="flex items-center gap-2 hover:text-royal transition-colors"><i class="fa-solid fa-cubes text-royal text-lg"></i> Headless Commerce</span>
+                    <span class="flex items-center gap-2 hover:text-royal transition-colors"><i class="fa-solid fa-shield-halved text-royal text-lg"></i> Web Security Architecture</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 lg:px-16 relative overflow-hidden bg-bgSec border-t border-slate-100">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Performance Speed Simulator Interface -->
+                <div class="relative reveal">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-royal/5 rounded-full filter blur-[60px] -z-10"></div>
+                    
+                    <div class="relative rounded-3xl overflow-hidden border border-slate-200 bg-bgSec p-6 shadow-premium">
+                        <!-- Simulated diagnostic control header -->
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-6 font-mono text-[11px] text-textMuted">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <span>GOOGLE_LIGHTHOUSE_SIMULATION</span>
+                        </div>
+
+                        <!-- Gauge visualizations -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center bg-bgMain p-6 rounded-2xl border border-slate-100">
+                            <div class="flex flex-col items-center">
+                                <div class="relative w-36 h-36 flex items-center justify-center">
+                                    <svg class="w-full h-full transform -rotate-90">
+                                        <!-- Gauge Track Circle -->
+                                        <circle cx="72" cy="72" r="60" stroke="#E2E8F0" stroke-width="8" fill="transparent" />
+                                        <!-- Gauge Fill Circle -->
+                                        <circle cx="72" cy="72" r="60" stroke="#4F46E5" stroke-width="8" fill="transparent" 
+                                                id="lighthouse-score-circle" class="transition-all duration-1000" style="stroke-dasharray: 377; stroke-dashoffset: 3.77;" />
+                                    </svg>
+                                    <div class="absolute flex flex-col items-center justify-center">
+                                        <span class="text-4xl font-black text-textPrimary font-mono" id="score-text">99</span>
+                                        <span class="text-[9px] uppercase font-mono tracking-wider text-royal font-bold">PERFORMANCE</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Speed stats checklist -->
+                            <div class="space-y-4 font-mono text-xs">
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-200">
+                                    <span class="text-textSecondary">First Contentful Paint</span>
+                                    <span class="text-royal font-bold" id="fcp-val">0.2s</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-200">
+                                    <span class="text-textSecondary">Total Blocking Time</span>
+                                    <span class="text-royal font-bold" id="tbt-val">0ms</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-textSecondary">Cumulative Layout Shift</span>
+                                    <span class="text-royal font-bold" id="cls-val">0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Speed interactive diagnostics activation row -->
+                        <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <span id="speed-status" class="text-xs font-mono text-textSecondary"><i class="fa-solid fa-circle-nodes mr-2 text-royal"></i>System idle. Ready for diagnostic sweep.</span>
+                            <button onclick="recalculatePerformance()" class="w-full sm:w-auto px-4 py-2.5 bg-royal hover:bg-cyanHighlight text-white font-extrabold text-xs rounded-lg font-mono flex items-center justify-center gap-2 transition-all duration-300 shadow-premium-indigo btn-hover-scale">
+                                <i class="fa-solid fa-gauge-high"></i> Run Core Web Vitals Test
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Descriptive Information Columns (Right Column) -->
+                <div class="reveal">
+                    <span class="text-xs font-black tracking-widest text-royal uppercase mb-3 block font-mono">BEYOND BASIC TEMPLATES</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-textPrimary mb-6 leading-tight">
+                        We don't just write HTML.<br>We design for peak speed.
+                    </h2>
+                    <p class="text-textSecondary mb-6 leading-relaxed">
+                        Slow load times degrade audience trust and lower search engine rankings. Our design engineering team focuses on clean semantic architectures that yield lightning-fast load times.
+                    </p>
+                    <p class="text-textSecondary mb-8 leading-relaxed">
+                        Whether architecting interactive dashboards, product catalog systems, or modular landing sites, we guarantee responsive execution, robust security setups, and flawless accessibility.
+                    </p>
+
+                    <!-- Core highlights checklist -->
+                    <div class="space-y-4 mb-8 font-mono text-xs text-textSecondary">
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-0.5 h-4 w-4 rounded bg-royal/10 border border-royal/20 flex items-center justify-center text-royal">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                            </div>
+                            <span>Server-Side Rendered (SSR) architectures minimizing First Contentful Paint.</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-0.5 h-4 w-4 rounded bg-skyAccent/15 border border-skyAccent/30 flex items-center justify-center text-royal">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                            </div>
+                            <span>Fully fluid CSS grid frameworks responsive across 100% of screens.</span>
+                        </div>
+                    </div>
+
+                    <a href="#services" class="inline-flex items-center space-x-2 text-royal hover:text-cyanHighlight font-bold transition-colors font-mono text-sm">
+                        <span>&gt; inspect_capabilities_portfolio</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 px-6 lg:px-16 relative bg-bgSecLight">
+        <div class="max-w-6xl mx-auto">
+            <!-- Headers -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-black tracking-widest text-royal uppercase mb-3 block font-mono">SERVICES & PLATFORMS</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-textPrimary mb-6">
+                    Slick Web Solutions Designed For Scale
+                </h2>
+                <p class="text-textSecondary">
+                    From dynamic SaaS portal systems to stunning interactive presentation spaces, we deliver clean visual logic and uncompromising speed.
+                </p>
+            </div>
+
+            <!-- Dynamic Glass Cards grid mapping -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service Element 1 -->
+                <div class="group glass-card p-8 rounded-3xl hover:-translate-y-1.5 reveal">
+                    <div class="h-12 w-12 rounded-2xl bg-royal/10 border border-royal/20 text-royal flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textPrimary mb-3 group-hover:text-royal transition-colors font-sans">Full-Stack Development</h3>
+                    <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                        Seamless database automation, API infrastructure orchestration, and custom administration panel structures.
+                    </p>
+                    <ul class="space-y-2 text-xs text-textMuted font-mono">
+                        <li><i class="fa-solid fa-circle-nodes mr-2 text-royal"></i>Modular Next.js Engines</li>
+                        <li><i class="fa-solid fa-circle-nodes mr-2 text-royal"></i>Microservices API Arrays</li>
+                    </ul>
+                </div>
+
+                <!-- Service Element 2 -->
+                <div class="group glass-card p-8 rounded-3xl hover:-translate-y-1.5 reveal">
+                    <div class="h-12 w-12 rounded-2xl bg-skyAccent/10 border border-skyAccent/20 text-royal flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textPrimary mb-3 group-hover:text-royal transition-colors font-sans">Premium UI/UX Systems</h3>
+                    <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                        Stunning, custom Figma design systems built from scratch to establish strong typographic guidelines and conversions.
+                    </p>
+                    <ul class="space-y-2 text-xs text-textMuted font-mono">
+                        <li><i class="fa-solid fa-circle-nodes mr-2 text-royal"></i>Custom Brand Blueprints</li>
+                        <li><i class="fa-solid fa-circle-nodes mr-2 text-royal"></i>Interactive Web Prototyping</li>
+                    </ul>
+                </div>
+
+                <!-- Service Element 3 -->
+                <div class="group glass-card p-8 rounded-3xl hover:-translate-y-1.5 reveal">
+                    <div class="h-12 w-12 rounded-2xl bg-royal/10 border border-royal/20 text-royal flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textPrimary mb-3 group-hover:text-royal transition-colors font-sans">E-Commerce Ecosystems</h3>
+                    <p class="text-textSecondary text-sm leading-relaxed mb-6">
+                        Tailored transactional checkout flows, payment processing gateways, and headless Shopify store pipelines.
+                    </p>
+                    <ul class="space-y-2 text-xs text-textMuted font-mono">
+                        <li><i class="fa-solid fa-circle-nodes mr-2 text-royal"></i>Stripe System Integrations</li>
+                        <li><i class="fa-solid fa-circle-nodes mr-2 text-royal"></i>Custom Product Management</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="estimator" class="py-24 px-6 lg:px-16 bg-bgSec relative overflow-hidden border-t border-slate-100">
+        <div class="absolute inset-0 bg-gradient-to-b from-bgMain to-transparent opacity-50 pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-black tracking-widest text-royal uppercase mb-3 block font-mono">INSTANT ESTIMATE</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-textPrimary mb-4">
+                    Calculate Your Project Scope
+                </h2>
+                <p class="text-textSecondary text-sm sm:text-base">
+                    Adjust parameters below to dynamically evaluate the pricing index and delivery schedule for your custom web system.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                <!-- Parameters Panel (Left columns) -->
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 flex flex-col justify-between">
+                    <div class="space-y-8">
+                        
+                        <!-- Range slider input for pages -->
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <label class="text-xs font-bold text-textSecondary uppercase tracking-wider font-mono">Estimated Page Volume</label>
+                                <span class="px-3 py-1 bg-bgMain border border-slate-200 text-royal font-mono text-xs font-bold rounded-lg" id="pages-display">5 Pages</span>
+                            </div>
+                            <input type="range" id="pages-slider" min="1" max="25" value="5" class="w-full accent-royal cursor-pointer bg-slate-200 h-2 rounded-lg" oninput="calculateProjectCost()">
+                            <div class="flex justify-between text-[10px] font-mono text-textMuted mt-2">
+                                <span>1 Page</span>
+                                <span>12 Pages</span>
+                                <span>25 Pages</span>
+                            </div>
+                        </div>
+
+                        <!-- Core systems checkboxes -->
+                        <div>
+                            <span class="block text-xs font-bold text-textSecondary uppercase tracking-wider mb-4 font-mono">Required Engine Upgrades</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                
+                                <!-- CMS system toggle card -->
+                                <div onclick="toggleSystemOption('cms')" id="opt-cms" class="group border border-slate-200 hover:border-royal bg-bgMain p-4 rounded-xl cursor-pointer transition-all duration-300">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center space-x-3 text-textSecondary group-hover:text-textPrimary">
+                                            <i class="fa-solid fa-server text-royal"></i>
+                                            <span class="text-sm font-semibold">Headless CMS</span>
+                                        </div>
+                                        <div class="h-4 w-4 rounded border border-slate-300 flex items-center justify-center text-royal text-[10px] bg-bgSec" id="chk-cms"></div>
+                                    </div>
+                                    <p class="text-[11px] text-textMuted">Enables real-time graphical team editing dashboards.</p>
+                                </div>
+
+                                <!-- Transactional support toggle card -->
+                                <div onclick="toggleSystemOption('shop')" id="opt-shop" class="group border border-slate-200 hover:border-royal bg-bgMain p-4 rounded-xl cursor-pointer transition-all duration-300">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center space-x-3 text-textSecondary group-hover:text-textPrimary">
+                                            <i class="fa-solid fa-basket-shopping text-royal"></i>
+                                            <span class="text-sm font-semibold">Stripe Checkout</span>
+                                        </div>
+                                        <div class="h-4 w-4 rounded border border-slate-300 flex items-center justify-center text-royal text-[10px] bg-bgSec" id="chk-shop"></div>
+                                    </div>
+                                    <p class="text-[11px] text-textMuted">Multi-currency carts, invoices, and product checkout modules.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive design addons checkbox grid -->
+                        <div>
+                            <span class="block text-xs font-bold text-textSecondary uppercase tracking-wider mb-4 font-mono">Special Enhancements</span>
+                            <div class="space-y-3">
+                                <label class="flex items-center space-x-3 text-sm text-textSecondary cursor-pointer select-none">
+                                    <input type="checkbox" id="chk-design" class="accent-royal h-4 w-4 rounded border-slate-300 bg-bgSec" onchange="calculateProjectCost()">
+                                    <span>Figma User Interface (UI) Design System from scratch</span>
+                                </label>
+                                <label class="flex items-center space-x-3 text-sm text-textSecondary cursor-pointer select-none">
+                                    <input type="checkbox" id="chk-motion" class="accent-royal h-4 w-4 rounded border-slate-300 bg-bgSec" onchange="calculateProjectCost()">
+                                    <span>High-fidelity interactions (WebGL, SVG Vector animations)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Price Breakdown Dashboard column (Right column) -->
+                <div class="lg:col-span-5 bg-gradient-to-b from-bgSecLight to-bgSec border border-slate-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-premium">
+                    <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-royal/5 rounded-full filter blur-[40px] pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex items-center space-x-2 text-xs font-mono text-textSecondary mb-6 uppercase tracking-wider">
+                            <i class="fa-solid fa-tag text-royal"></i>
+                            <span>REAL-TIME ANALYSIS</span>
+                        </div>
+
+                        <!-- Live list tracking budget additions -->
+                        <div class="space-y-4 font-mono text-xs text-textSecondary">
+                            <div class="flex justify-between items-center">
+                                <span>Base Front-end Page Layouts</span>
+                                <span class="text-textPrimary font-bold" id="breakdown-pages">$1,250</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Database & CMS Configuration</span>
+                                <span class="text-textPrimary font-bold" id="breakdown-cms">$0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>E-Commerce Integration</span>
+                                <span class="text-textPrimary font-bold" id="breakdown-shop">$0</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-slate-200">
+                                <span>UI Assets & Motion Layouts</span>
+                                <span class="text-textPrimary font-bold" id="breakdown-addons">$0</span>
+                            </div>
+                        </div>
+
+                        <!-- Total Computed Estimate cost display -->
+                        <div class="mt-8">
+                            <span class="block text-xs uppercase font-mono text-textMuted tracking-wider">Total Development Quote</span>
+                            <div class="flex items-baseline space-x-1 mt-1">
+                                <span class="text-4xl sm:text-5xl font-black text-royal font-mono" id="total-price">$1,250</span>
+                                <span class="text-xs text-textSecondary font-mono">USD</span>
+                            </div>
+                            <p class="text-xs text-textSecondary mt-2 font-mono">
+                                Estimated Timeline: <span class="text-royal font-bold" id="delivery-val">2 Weeks</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Direct Transfer trigger button to route configuration info straight into form -->
+                    <div class="mt-8 pt-6 border-t border-slate-200">
+                        <p class="text-[11px] text-textMuted mb-4 font-mono leading-normal">
+                            *Estimated quotes represent standard specifications. Custom system configurations are determined following discovery calls.
+                        </p>
+                        <button onclick="transferEstimateToContact()" class="w-full py-4 bg-gradient-to-r from-royal to-cyanHighlight hover:from-cyanHighlight hover:to-royal text-white font-extrabold text-sm rounded-xl flex items-center justify-center space-x-2 shadow-premium-indigo btn-hover-scale">
+                            <span>Lock Estimate & Pre-fill Form</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 px-6 lg:px-16 bg-bgMain relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8 reveal">
+                <div>
+                    <span class="text-xs font-black tracking-widest text-royal uppercase mb-3 block font-mono">CASE HISTORY</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-textPrimary font-sans">
+                        Engineered Performance
+                    </h2>
+                </div>
+                
+                <!-- Navigation Project Filters -->
+                <div class="flex flex-wrap gap-2 font-mono text-xs">
+                    <button class="portfolio-filter-btn px-4 py-2.5 rounded-xl transition-all duration-300 bg-royal text-white font-extrabold shadow-premium-indigo" data-filter="all">
+                        // ALL_WORKS
+                    </button>
+                    <button class="portfolio-filter-btn px-4 py-2.5 rounded-xl transition-all duration-300 bg-bgSec border border-slate-200 text-textSecondary hover:text-royal" data-filter="saas">
+                        SAAS_PLATFORMS
+                    </button>
+                    <button class="portfolio-filter-btn px-4 py-2.5 rounded-xl transition-all duration-300 bg-bgSec border border-slate-200 text-textSecondary hover:text-royal" data-filter="commerce">
+                        E_COMMERCE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portfolio grid systems -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project card 1 (SaaS platform category) -->
+                <div class="portfolio-item group relative bg-bgSec border border-slate-200 hover:border-royal/30 rounded-3xl overflow-hidden transition-all duration-300 shadow-premium reveal" data-category="saas">
+                    <div class="h-56 bg-gradient-to-br from-bgSecLight to-bgSec p-6 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Simulated High Tech Graphing UI inside code blocks -->
+                        <div class="w-full bg-bgSec border border-slate-200 rounded-2xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-[10px] font-mono text-royal">MICROSERVICE_LOAD_TELEMETRY</span>
+                                <span class="text-[10px] font-mono text-textMuted">9ms Latency</span>
+                            </div>
+                            <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full w-[94%] bg-gradient-to-r from-royal to-skyAccent rounded-full"></div>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[10px] font-bold font-mono bg-royal/5 text-royal border border-royal/10 max-w-fit">NEXTJS_SaaS</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-mono text-textMuted">DEPLOYMENT #218</span>
+                        <h3 class="text-lg font-bold text-textPrimary mt-1 group-hover:text-royal transition-colors">Volta Logistics Engine</h3>
+                        <p class="text-textSecondary text-xs mt-2">Bespoke modular administrative platform connecting freight routes globally.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-100">
+                            <span class="text-[10px] font-mono text-textMuted">STATUS: ACTIVE</span>
+                            <span class="text-royal group-hover:translate-x-1.5 transition-transform duration-200 text-xs font-bold font-mono">&gt; inspect_study</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project card 2 (E-commerce portfolio category) -->
+                <div class="portfolio-item group relative bg-bgSec border border-slate-200 hover:border-royal/30 rounded-3xl overflow-hidden transition-all duration-300 shadow-premium reveal" data-category="commerce">
+                    <div class="h-56 bg-gradient-to-br from-bgSecLight to-bgSec p-6 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Simulated Checkout telemetry UI inside -->
+                        <div class="flex justify-between items-start">
+                            <div class="space-y-1">
+                                <span class="text-[9px] font-mono text-textMuted block">DAILY_VOLUME</span>
+                                <span class="text-lg font-bold text-textPrimary font-mono">$18,491.00</span>
+                            </div>
+                            <div class="h-10 w-10 rounded-xl bg-royal/5 border border-royal/10 flex items-center justify-center text-royal">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[10px] font-bold font-mono bg-royal/5 text-royal border border-royal/10 max-w-fit">TRANSACTION_HUB</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-mono text-textMuted">DEPLOYMENT #112</span>
+                        <h3 class="text-lg font-bold text-textPrimary mt-1 group-hover:text-royal transition-colors">Nouveau Design Store</h3>
+                        <p class="text-textSecondary text-xs mt-2">Premium lifestyle product storefront using optimized Shopify engines & custom currency setups.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-100">
+                            <span class="text-[10px] font-mono text-textMuted">STATUS: LIVE</span>
+                            <span class="text-royal group-hover:translate-x-1.5 transition-transform duration-200 text-xs font-bold font-mono">&gt; inspect_study</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project card 3 (SaaS dashboard categories) -->
+                <div class="portfolio-item group relative bg-bgSec border border-slate-200 hover:border-royal/30 rounded-3xl overflow-hidden transition-all duration-300 shadow-premium reveal" data-category="saas">
+                    <div class="h-56 bg-gradient-to-br from-bgSecLight to-bgSec p-6 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Security status pulse indicators -->
+                        <div class="flex items-center justify-center h-full">
+                            <div class="h-20 w-20 bg-royal/5 border border-royal/10 rounded-full flex items-center justify-center animate-pulse">
+                                <i class="fa-solid fa-shield text-royal text-xl"></i>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[10px] font-bold font-mono bg-royal/5 text-royal border border-royal/10 max-w-fit">DASHBOARD_HUB</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-mono text-textMuted">DEPLOYMENT #792</span>
+                        <h3 class="text-lg font-bold text-textPrimary mt-1 group-hover:text-royal transition-colors">Sentinel Shield Portal</h3>
+                        <p class="text-textSecondary text-xs mt-2">Cyber infrastructure management software loaded with charting tools & micro-metric streams.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-100">
+                            <span class="text-[10px] font-mono text-textMuted">STATUS: COMPLETE</span>
+                            <span class="text-royal group-hover:translate-x-1.5 transition-transform duration-200 text-xs font-bold font-mono">&gt; inspect_study</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 lg:px-16 relative overflow-hidden bg-bgSec border-t border-slate-100">
+        <!-- Interactive vectors and glow lights background -->
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-royal/5 rounded-full filter blur-[120px] pointer-events-none animate-pulse"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                
+                <!-- Contact info details (Left Column) -->
+                <div class="reveal">
+                    <span class="text-xs font-black tracking-widest text-royal uppercase mb-3 block font-mono">ESTABLISH CONNECTION</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-textPrimary mb-6 leading-tight">
+                        Let's engineer your custom digital system
+                    </h2>
+                    <p class="text-textSecondary mb-8 leading-relaxed font-sans">
+                        Ready to achieve elite performance scores, high conversion rates, and stunning creative graphics? Contact our development division today. Let's build.
+                    </p>
+
+                    <!-- Contact Visual Lists -->
+                    <div class="space-y-6 font-mono text-sm">
+                        <div class="flex items-start space-x-4">
+                            <div class="h-10 w-10 rounded-xl bg-royal/5 border border-royal/10 text-royal flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-terminal text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-textPrimary">Central Operations Node</h4>
+                                <p class="text-xs text-textSecondary mt-1">engineering@aetheris-web.io</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="h-10 w-10 rounded-xl bg-royal/5 border border-royal/10 text-royal flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-map-location text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-textPrimary">Silicon Valley Studio</h4>
+                                <p class="text-xs text-textSecondary mt-1">456 Silicon Valley Dr, Suite 500, San Jose, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Form Card (Right Column) -->
+                <div class="glass-card p-8 md:p-10 rounded-3xl relative reveal">
+                    <div id="form-message" class="hidden mb-6 p-4 rounded-xl text-xs font-mono"></div>
+                    
+                    <form id="contact-form" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-xs font-bold text-textSecondary uppercase tracking-wider mb-2 font-mono">Your Name</label>
+                                <input type="text" id="name" required class="w-full bg-bgMain border border-slate-200 focus:border-royal focus:ring-1 focus:ring-royal text-textPrimary rounded-xl px-4 py-3.5 text-sm outline-none transition-all placeholder:text-slate-400 font-mono" placeholder="Developer / Operator">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-bold text-textSecondary uppercase tracking-wider mb-2 font-mono">Uplink Email</label>
+                                <input type="email" id="email" required class="w-full bg-bgMain border border-slate-200 focus:border-royal focus:ring-1 focus:ring-royal text-textPrimary rounded-xl px-4 py-3.5 text-sm outline-none transition-all placeholder:text-slate-400 font-mono" placeholder="operator@domain.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-xs font-bold text-textSecondary uppercase tracking-wider mb-2 font-mono">Project Scope</label>
+                            <input type="text" id="subject" required class="w-full bg-bgMain border border-slate-200 focus:border-royal focus:ring-1 focus:ring-royal text-textPrimary rounded-xl px-4 py-3.5 text-sm outline-none transition-all placeholder:text-slate-400 font-mono" placeholder="Custom SaaS Dashboard Development">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-bold text-textSecondary uppercase tracking-wider mb-2 font-mono">Integration Specifications</label>
+                            <textarea id="message" rows="5" required class="w-full bg-bgMain border border-slate-200 focus:border-royal focus:ring-1 focus:ring-royal text-textPrimary rounded-xl px-4 py-3.5 text-sm outline-none transition-all placeholder:text-slate-400 resize-none font-mono" placeholder="Detail your required capabilities, database connections, and estimated design layout styles..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl font-bold bg-gradient-to-r from-royal to-cyanHighlight hover:from-cyanHighlight hover:to-royal text-white font-mono shadow-premium-indigo transition-all duration-300 flex items-center justify-center space-x-2 btn-hover-scale">
+                            <span>TRANSMIT_DISCOVERY_PACKET</span>
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-bgMain border-t border-slate-200 py-16 px-6 lg:px-16 relative">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <!-- Brand Logo footprint -->
+            <div class="flex items-center space-x-3">
+                <div class="h-8 w-8 bg-gradient-to-br from-royal to-skyAccent rounded-lg flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-compass-drafting text-white text-sm"></i>
+                </div>
+                <div class="flex flex-col text-left">
+                    <span class="text-md font-black tracking-widest text-textPrimary font-mono">AETHERIS</span>
+                    <span class="text-[8px] text-textMuted font-mono">CREATIVE DEVELOPMENT &copy; 2026</span>
+                </div>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="flex flex-wrap items-center justify-center gap-6 md:gap-8 text-xs font-mono text-textSecondary">
+                <a href="#home" class="hover:text-royal transition-colors">Home</a>
+                <a href="#about" class="hover:text-royal transition-colors">About</a>
+                <a href="#services" class="hover:text-royal transition-colors">Services</a>
+                <a href="#estimator" class="hover:text-royal transition-colors">Estimator</a>
+                <a href="#portfolio" class="hover:text-royal transition-colors">Portfolio</a>
+                <a href="#contact" class="hover:text-royal transition-colors">Contact</a>
+            </div>
+
+            <!-- Social coordinates link icons -->
+            <div class="flex items-center space-x-4">
+                <a href="#" class="h-9 w-9 rounded-full bg-bgSec border border-slate-200 text-textSecondary hover:text-royal flex items-center justify-center hover:border-royal transition-all duration-300" aria-label="GitHub Repository Link">
+                    <i class="fa-brands fa-github text-sm"></i>
+                </a>
+                <a href="#" class="h-9 w-9 rounded-full bg-bgSec border border-slate-200 text-textSecondary hover:text-royal flex items-center justify-center hover:border-royal transition-all duration-300" aria-label="X Network Profile">
+                    <i class="fa-brands fa-x-twitter text-sm"></i>
+                </a>
+                <a href="#" class="h-9 w-9 rounded-full bg-bgSec border border-slate-200 text-textSecondary hover:text-royal flex items-center justify-center hover:border-royal transition-all duration-300" aria-label="LinkedIn Company Profile">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-slate-200/60 flex flex-col md:flex-row items-center justify-between text-[10px] text-textMuted font-mono gap-4">
+            <p>&copy; 2026 Aetheris Digital Corporation. Engineered optimization architectures.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-textSecondary transition-colors">Optimization Protocols</a>
+                <a href="#" class="hover:text-textSecondary transition-colors">Network Integrity Standards</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        const navbar = document.getElementById('navbar');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerPath = document.getElementById('hamburger-path');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const filterBtns = document.querySelectorAll('.portfolio-filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const reveals = document.querySelectorAll('.reveal');
+
+        // Scroll-Based Fixed Navbar Adaptation matching premium glass requirements
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                // Frosted glass adaptation with soft shadow boundaries
+                navbar.classList.remove('py-6', 'border-transparent');
+                navbar.classList.add('py-4', 'bg-white/80', 'backdrop-blur-md', 'border-slate-200', 'shadow-premium');
+            } else {
+                navbar.classList.add('py-6', 'border-transparent');
+                navbar.classList.remove('py-4', 'bg-white/80', 'backdrop-blur-md', 'border-slate-200', 'shadow-premium');
+            }
+        });
+
+        // Mobile Hamburger Drawer Actions
+        let isMenuOpen = false;
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                hamburgerPath.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                hamburgerPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            setTimeout(toggleMenu, 150);
+        }));
+
+        function recalculatePerformance() {
+            const circle = document.getElementById('lighthouse-score-circle');
+            const scoreText = document.getElementById('score-text');
+            const fcpVal = document.getElementById('fcp-val');
+            const tbtVal = document.getElementById('tbt-val');
+            const clsVal = document.getElementById('cls-val');
+            const statusText = document.getElementById('speed-status');
+
+            statusText.innerHTML = `<span class="animate-pulse text-royal font-bold">&gt; ANALYZING_SYSTEM_PARAMETERS...</span>`;
+            
+            circle.style.strokeDashoffset = '377';
+            scoreText.innerText = '--';
+            fcpVal.innerText = '--';
+            tbtVal.innerText = '--';
+            clsVal.innerText = '--';
+
+            setTimeout(() => {
+                const randomizedScore = Math.floor(Math.random() * 4) + 96; // 96 - 99 range
+                const offsetFill = 377 - (randomizedScore / 100) * 377;
+                
+                circle.style.strokeDashoffset = offsetFill;
+                scoreText.innerText = randomizedScore;
+                
+                fcpVal.innerText = (0.1 + Math.random() * 0.15).toFixed(2) + 's';
+                tbtVal.innerText = '0ms';
+                clsVal.innerText = '0.00';
+                statusText.innerHTML = `<i class="fa-solid fa-circle-check mr-2 text-royal"></i>Diagnostics successfully validated and updated.`;
+            }, 1500);
+        }
+
+        let estimateSelectedOptions = {
+            cms: false,
+            shop: false
+        };
+
+        function toggleSystemOption(option) {
+            const optDiv = document.getElementById('opt-' + option);
+            const chkBox = document.getElementById('chk-' + option);
+
+            estimateSelectedOptions[option] = !estimateSelectedOptions[option];
+
+            if (estimateSelectedOptions[option]) {
+                optDiv.classList.add('border-royal', 'bg-[#EEF2FF]');
+                chkBox.innerHTML = '<i class="fa-solid fa-check"></i>';
+                chkBox.classList.add('bg-royal', 'border-royal', 'text-white');
+            } else {
+                optDiv.classList.remove('border-royal', 'bg-[#EEF2FF]');
+                chkBox.innerHTML = '';
+                chkBox.classList.remove('bg-royal', 'border-royal', 'text-white');
+            }
+
+            calculateProjectCost();
+        }
+
+        function calculateProjectCost() {
+            const pagesVal = parseInt(document.getElementById('pages-slider').value);
+            
+            document.getElementById('pages-display').innerText = pagesVal + (pagesVal === 1 ? ' Page' : ' Pages');
+
+            const costPerPage = 250;
+            const costCMS = 850;
+            const costShop = 1200;
+            const costUXDesign = 950;
+            const costWebGLMotion = 800;
+
+            let baseLayoutPrice = pagesVal * costPerPage;
+            let databaseCMSPrice = estimateSelectedOptions.cms ? costCMS : 0;
+            let shoppingPrice = estimateSelectedOptions.shop ? costShop : 0;
+            
+            let upgradesPrice = 0;
+            if (document.getElementById('chk-design').checked) upgradesPrice += costUXDesign;
+            if (document.getElementById('chk-motion').checked) upgradesPrice += costWebGLMotion;
+
+            let finalComputedTotal = baseLayoutPrice + databaseCMSPrice + shoppingPrice + upgradesPrice;
+
+            let deliveryWeeks = "2 Weeks";
+            if (pagesVal > 15 || estimateSelectedOptions.shop) {
+                deliveryWeeks = "4-5 Weeks";
+            } else if (pagesVal > 8 || estimateSelectedOptions.cms || upgradesPrice > 0) {
+                deliveryWeeks = "3 Weeks";
+            }
+
+            document.getElementById('breakdown-pages').innerText = '$' + baseLayoutPrice.toLocaleString();
+            document.getElementById('breakdown-cms').innerText = '$' + databaseCMSPrice.toLocaleString();
+            document.getElementById('breakdown-shop').innerText = '$' + shoppingPrice.toLocaleString();
+            document.getElementById('breakdown-addons').innerText = '$' + upgradesPrice.toLocaleString();
+            
+            document.getElementById('total-price').innerText = '$' + finalComputedTotal.toLocaleString();
+            document.getElementById('delivery-val').innerText = deliveryWeeks;
+        }
+
+        // Action routing estimate configurations to form inputs
+        function transferEstimateToContact() {
+            const finalComputedTotal = document.getElementById('total-price').innerText;
+            const pagesVal = document.getElementById('pages-slider').value;
+            const deliveryWeeks = document.getElementById('delivery-val').innerText;
+
+            let featuresList = [];
+            if (estimateSelectedOptions.cms) featuresList.push("Headless Content Management System (CMS)");
+            if (estimateSelectedOptions.shop) featuresList.push("Stripe Checkout Integration");
+            if (document.getElementById('chk-design').checked) featuresList.push("Custom Figma UX Design Blueprint");
+            if (document.getElementById('chk-motion').checked) featuresList.push("High-fidelity Custom WebGL/SVG Animations");
+
+            const formattedBriefMessage = `Hello Aetheris Engineering Core!\n\nI have evaluated my project cost configurations on your portal and would like to register a custom proposal request.\n\nProject Outline Specs:\n- Page Volume: ${pagesVal}\n- Special Additions: ${featuresList.length > 0 ? featuresList.join(', ') : 'None'}\n- Estimated Price Index: ${finalComputedTotal}\n- Timeline Index: ${deliveryWeeks}\n\nPlease review my details and send over discovery scheduling slots. Thank you!`;
+
+            document.getElementById('message').value = formattedBriefMessage;
+            document.getElementById('subject').value = `Development Discovery Request - ${finalComputedTotal}`;
+
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-royal', 'text-white', 'font-extrabold', 'shadow-premium-indigo');
+                    b.classList.add('bg-bgSec', 'border', 'border-slate-200', 'text-textSecondary');
+                });
+                btn.classList.add('bg-royal', 'text-white', 'font-extrabold', 'shadow-premium-indigo');
+                btn.classList.remove('bg-bgSec', 'border', 'border-slate-200', 'text-textSecondary');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 50);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // Contact Discovery Packet Transmitter simulation
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const formMessage = document.getElementById('form-message');
+            const name = document.getElementById('name').value;
+
+            formMessage.classList.remove('hidden', 'bg-red-500/10', 'text-red-500', 'border-red-500/20');
+            formMessage.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200', 'p-4');
+            formMessage.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> Proposal briefs from [${name}] successfully catalogued. A developer will follow up within 2 hours.`;
+
+            document.getElementById('contact-form').reset();
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 6000);
+        }
+
+        // Standard Scroll Reveal Trigger Engine
+        function revealElements() {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const threshold = 110;
+
+                if (elementTop < windowHeight - threshold) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealElements);
+
+        window.onload = function() {
+            revealElements();
+            calculateProjectCost();
+        };
+    </script>
+</body>
+</html>
